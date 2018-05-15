@@ -37,7 +37,9 @@ namespace DevelopmentInProgress.MarketView.Test.Helper
 
         public Task<IEnumerable<Order>> GetOpenOrdersAsync(User user, string symbol = null, long recWindow = 0, Action<Exception> exception = null, CancellationToken cancellationToken = default(CancellationToken))
         {
-            throw new NotImplementedException();
+            var tcs = new TaskCompletionSource<IEnumerable<Order>>();
+            tcs.SetResult(TestHelper.Orders);
+            return tcs.Task;
         }
 
         public Task<OrderBook> GetOrderBookAsync(string symbol, int limit, CancellationToken cancellationToken)

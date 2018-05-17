@@ -56,7 +56,9 @@ namespace DevelopmentInProgress.MarketView.Test.Helper
 
         public Task<Order> PlaceOrder(User user, ClientOrder clientOrder, long recWindow = 0, CancellationToken cancellationToken = default(CancellationToken))
         {
-            throw new NotImplementedException();
+            var tcs = new TaskCompletionSource<Order>();
+            tcs.SetResult(TestHelper.Orders.First());
+            return tcs.Task;
         }
 
         public void SubscribeAccountInfo(User user, Action<AccountInfoEventArgs> callback, Action<Exception> exception, CancellationToken cancellationToken)

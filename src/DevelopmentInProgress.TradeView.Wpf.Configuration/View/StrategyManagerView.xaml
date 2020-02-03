@@ -47,7 +47,7 @@
                             <Viewbox DockPanel.Dock="Top" Height="50" Width="50" Margin="2" Visibility="{Binding IsLoading, Converter={StaticResource boolToVisibilityConverter}}">
                                 <progress:CircularProgress />
                             </Viewbox>
-                            <ListView x:Name="SymbolsList" ItemsSource="{Binding Strategies}" 
+                            <ListView ItemsSource="{Binding Strategies}" 
                                       SelectionMode="Single" BorderThickness="0" Background="Transparent"
                                       SelectedItem="{Binding SelectedStrategy}"
                                       Visibility="{Binding IsLoading, Converter={StaticResource invertBoolToVisibilityConverter}}">
